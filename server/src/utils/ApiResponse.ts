@@ -2,15 +2,15 @@
  * Standardized API success response envelope.
  */
 export class ApiResponse<T = unknown> {
-  public readonly statusCode: number;
-  public readonly data: T;
-  public readonly message: string;
   public readonly success: boolean;
+  public readonly data: T;
+  public readonly message?: string;
 
-  constructor(statusCode: number, data: T, message = 'Success') {
-    this.statusCode = statusCode;
+  constructor(data: T, message?: string) {
+    this.success = true;
     this.data = data;
-    this.message = message;
-    this.success = statusCode < 400;
+    if (message !== undefined) {
+      this.message = message;
+    }
   }
 }

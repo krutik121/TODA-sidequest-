@@ -1,11 +1,17 @@
-# Server API Documentation
+# LearnMate AI — Server API Documentation
 
-Base URL: `http://localhost:5000/api/v1`
+Base URL: `http://localhost:5000/api`
 
-## Health Check
+All endpoints return JSON in one of two standard envelopes:
+- **Success**: `{ "success": true, "data": ..., "message": "optional" }`
+- **Error**: `{ "success": false, "error": { "code": "ERROR_CODE", "message": "..." } }`
 
-### `GET /api/v1/health`
-Verifies that the Express API server is running and responsive.
+---
+
+## Health Module
+
+### `GET /api/health`
+Reports the status of Express, MongoDB, and the local Ollama service. Always responds even when Ollama is offline.
 
 - **Auth required**: No
 - **Request body**: None
@@ -13,23 +19,31 @@ Verifies that the Express API server is running and responsive.
 #### Response `200 OK`
 ```json
 {
-  "statusCode": 200,
+  "success": true,
   "data": {
     "status": "ok",
     "environment": "development",
-    "timestamp": "2026-12-10T14:15:00.000Z"
+    "timestamp": "2026-12-10T14:58:00.000Z",
+    "services": {
+      "express": "ok",
+      "mongodb": "connected",
+      "ollama": "online"
+    }
   },
-  "message": "Server is healthy",
-  "success": true
+  "message": "Server is healthy"
 }
 ```
+- `data.status`: `"ok"` when MongoDB is connected, `"degraded"` when MongoDB is disconnected.
+- `data.services.mongodb`: `"connected"` | `"disconnected"`
+- `data.services.ollama`: `"online"` | `"offline"`
 
 #### Error Response `404 Not Found` (Unknown Route)
 ```json
 {
   "success": false,
-  "statusCode": 404,
-  "message": "Route not found: GET /api/v1/unknown",
-  "errors": []
+  "error": {
+    "code": "NOT_FOUND",
+    "message": "Route not found: GET /api/unknown"
+  }
 }
 ```
