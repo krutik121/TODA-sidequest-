@@ -47,3 +47,15 @@ Reports the status of Express, MongoDB, and the local Ollama service. Always res
   }
 }
 ```
+
+---
+
+## Tasks Module
+
+See [Tasks API Documentation](./src/modules/tasks/API.doc.md) for full request/response schemas and query parameters:
+- `GET /api/tasks` — List tasks (search, filter, sort, paginate)
+- `POST /api/tasks` — Create task
+- `GET /api/tasks/:id` — Get task by ID
+- `PATCH /api/tasks/:id` — Update task
+- `PATCH /api/tasks/:id/toggle` — Toggle task completion
+- `DELETE /api/tasks/:id` — Delete task

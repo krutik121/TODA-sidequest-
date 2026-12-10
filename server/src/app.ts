@@ -6,6 +6,7 @@ import { API_PREFIX, JSON_PAYLOAD_LIMIT } from './config/constants.js';
 import { errorHandler } from './middleware/errorHandler.js';
 import { notFound } from './middleware/notFound.js';
 import healthRouter from './modules/health/routes.js';
+import tasksRouter from './modules/tasks/routes.js';
 
 /**
  * Builds and configures the Express application without binding a port.
@@ -23,6 +24,7 @@ export function createApp(): Express {
   app.use(express.urlencoded({ extended: true, limit: JSON_PAYLOAD_LIMIT }));
 
   app.use(`${API_PREFIX}/health`, healthRouter);
+  app.use(`${API_PREFIX}/tasks`, tasksRouter);
 
   app.use(notFound);
   app.use(errorHandler);
