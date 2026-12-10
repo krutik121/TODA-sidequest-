@@ -1,42 +1,74 @@
-import { useQuery } from '@tanstack/react-query';
-import { apiRequest } from '@/services/apiClient';
+import { Link } from 'react-router-dom';
+import { Bot, CheckSquare, Map, Target } from 'lucide-react';
+import { PageHeader } from '@/components/shared/PageHeader';
+import { Badge } from '@/components/ui/badge';
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from '@/components/ui/card';
+import { ROUTES } from '@/lib/constants';
 
-interface HealthData {
-  status: string;
-  environment: string;
-  timestamp: string;
-}
+const MODULES = [
+  {
+    title: 'Tasks',
+    description: 'Manage daily tasks, priorities, due dates, and completion status.',
+    to: ROUTES.TASKS,
+    icon: CheckSquare,
+    status: 'Awaiting API',
+  },
+  {
+    title: 'Learning Goals',
+    description: 'Define target skills, weekly study hours, and target dates.',
+    to: ROUTES.GOALS,
+    icon: Target,
+    status: 'Awaiting API',
+  },
+  {
+    title: 'AI Roadmaps',
+    description: 'Generate structured learning phases and convert subtasks into tasks.',
+    to: ROUTES.ROADMAPS,
+    icon: Map,
+    status: 'Awaiting API',
+  },
+  {
+    title: 'AI Mentor',
+    description: 'Ask your local Gemma 3 mentor for explanations and next steps.',
+    to: ROUTES.MENTOR,
+    icon: Bot,
+    status: 'Awaiting API',
+  },
+] as const;
 
 export function HomePage() {
-  const { data, isLoading, isError } = useQuery({
-    queryKey: ['health'],
-    queryFn: () => apiRequest<HealthData>('/health'),
-    retry: false,
-  });
-
   return (
     <section className="space-y-6">
-      <div className="rounded-xl border border-slate-200 bg-white p-6 shadow-xs">
-        <h1 className="text-2xl font-bold tracking-tight text-slate-900">
-          Welcome to LearnMate AI
-        </h1>
-        <p className="mt-2 text-sm text-slate-600">
-          Set learning goals, generate AI roadmaps, manage tasks, and track your
-          progress.
-        </p>
+      <PageHeader
+        title="Welcome to LearnMate AI"
+        description="Set learning goals, generate AI roadmaps, manage tasks, and track your progress locally."
+      />
 
-        <div className="mt-4 inline-flex items-center gap-2 rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-medium">
-          <span className="text-slate-500">API Status:</span>
-          {isLoading && <span className="text-amber-600">Checking...</span>}
-          {isError && (
-            <span className="text-rose-600">Offline (start server on :5000)</span>
-          )}
-          {data && (
-            <span className="text-emerald-600">
-              {data.data.status.toUpperCase()} ({data.data.environment})
-            </span>
-          )}
-        </div>
+      <div className="grid gap-4 sm:grid-cols-2">
+        {MODULES.map(({ title, description, to, icon: Icon, status }) => (
+          <Link key={to} to={to} className="group block">
+            <Card className="h-full transition-colors group-hover:border-primary/50">
+              <CardHeader className="flex-row items-start justify-between space-y-0">
+                <div className="flex items-center gap-3">
+                  <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-accent text-accent-foreground">
+                    <Icon className="h-4 w-4" />
+                  </div>
+                  <CardTitle>{title}</CardTitle>
+                </div>
+                <Badge variant="secondary">{status}</Badge>
+              </CardHeader>
+              <CardContent>
+                <CardDescription>{description}</CardDescription>
+              </CardContent>
+            </Card>
+          </Link>
+        ))}
       </div>
     </section>
   );
