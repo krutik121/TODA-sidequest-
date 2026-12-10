@@ -1,0 +1,10 @@
+export const API_PREFIX = '/api/v1';
+export const JSON_PAYLOAD_LIMIT = '2mb';
+export const DEFAULT_PORT = 5000;
+export const DEFAULT_MONGODB_URI = 'mongodb://127.0.0.1:27017/learnmate-ai';
+export const DEFAULT_CLIENT_URL = 'http://localhost:5173';
+export const DEFAULT_JWT_EXPIRES_IN = '7d';
+export const DEFAULT_OLLAMA_BASE_URL = 'http://127.0.0.1:11434';
+export const DEFAULT_OLLAMA_MODEL = 'gemma3:1b';
+export const DEFAULT_OLLAMA_TIMEOUT_MS = 30000;
+export const AUTH_COOKIE_NAME = 'learnmate_token';
