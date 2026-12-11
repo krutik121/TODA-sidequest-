@@ -1,6 +1,7 @@
 import { QueryClientProvider } from '@tanstack/react-query';
 import { BrowserRouter, Route, Routes } from 'react-router-dom';
 import { ToastProvider } from '@/components/ui/toast';
+import { TasksPage } from '@/features/tasks/TasksPage';
 import { RootLayout } from '@/layouts/RootLayout';
 import { ROUTES } from '@/lib/constants';
 import { queryClient } from '@/lib/queryClient';
@@ -16,15 +17,7 @@ export function App() {
           <Routes>
             <Route element={<RootLayout />}>
               <Route path={ROUTES.DASHBOARD} element={<HomePage />} />
-              <Route
-                path={ROUTES.TASKS}
-                element={
-                  <ModulePlaceholderPage
-                    title="Tasks"
-                    description="Create, organize, filter, and complete your learning tasks."
-                  />
-                }
-              />
+              <Route path={ROUTES.TASKS} element={<TasksPage />} />
               <Route
                 path={ROUTES.GOALS}
                 element={
